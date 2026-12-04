@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import DOMPurify from 'dompurify';
 import { EventDescriptionRenderer } from '@app/cross-cutting/rich-text/event-description-renderer';
 
 describe('EventDescriptionRenderer', () => {
@@ -147,6 +148,21 @@ describe('EventDescriptionRenderer', () => {
     it('degrades malformed HTML gracefully', () => {
       expect(html('<b>offen <i>verschachtelt</b> Rest')).toBe(
         '<b>offen <i>verschachtelt</i></b><i> Rest</i>',
+      );
+    });
+  });
+
+  describe('when DOMPurify cannot parse an HTML description', () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    it('shows the description as text instead', () => {
+      const sanitize = DOMPurify.sanitize.bind(DOMPurify);
+      vi.spyOn(DOMPurify, 'sanitize').mockImplementation(((source: string, config?: object) =>
+        config && 'RETURN_DOM_FRAGMENT' in config
+          ? null
+          : sanitize(source, config)) as typeof DOMPurify.sanitize);
+      expect(html('<b>fett</b> und <img src=x onerror=alert(1)>')).toBe(
+        '&lt;b&gt;fett&lt;/b&gt; und &lt;img src=x onerror=alert(1)&gt;',
       );
     });
   });

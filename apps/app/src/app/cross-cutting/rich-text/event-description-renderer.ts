@@ -45,9 +45,11 @@ const BLOCK_TAGS = new Set(['P', 'DIV', 'BR', 'UL', 'OL', 'LI']);
 @Injectable({ providedIn: 'root' })
 export class EventDescriptionRenderer {
   render(description: string): string {
-    const fragment = looksLikeHtml(description)
-      ? DOMPurify.sanitize(description, { ...SANITIZE_CONFIG, RETURN_DOM_FRAGMENT: true })
-      : textFragment(description);
+    // DOMPurify returns null for HTML it cannot parse; such a description is shown as its text.
+    const fragment =
+      (looksLikeHtml(description)
+        ? DOMPurify.sanitize(description, { ...SANITIZE_CONFIG, RETURN_DOM_FRAGMENT: true })
+        : null) ?? textFragment(description);
     removeEmptyBlocks(fragment);
     preserveLineBreaks(fragment);
     linkify(fragment);

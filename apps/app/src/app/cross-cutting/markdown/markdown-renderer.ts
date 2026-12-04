@@ -99,6 +99,10 @@ export class MarkdownRenderer {
 
     const rawHtml = this.marked.parse(markdown, { async: false });
     const fragment = DOMPurify.sanitize(rawHtml, { ...SANITIZE_CONFIG, RETURN_DOM_FRAGMENT: true });
+    // Null when DOMPurify cannot parse the input. Show nothing rather than anything unsanitized.
+    if (!fragment) {
+      return '';
+    }
     for (const link of fragment.querySelectorAll('a')) {
       if (EXTERNAL_HREF.test(link.getAttribute('href') ?? '')) {
         this.markExternal(link);
