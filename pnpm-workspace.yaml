@@ -6,18 +6,18 @@ packages:
 # Versions that more than one workspace package depends on, pinned once. A package asks for one with
 # `"<name>": "catalog:"`, so the app and the website can never drift onto different majors.
 catalog:
-  '@axe-core/playwright': ^4.14.0
+  '@axe-core/playwright': ^4.14.1
   '@eslint/js': ^10.0.1
-  '@playwright/test': ^1.65.1
+  '@playwright/test': ^1.65.2
   '@tailwindcss/postcss': ^4.3.5
   '@tailwindcss/vite': ^4.3.5
-  '@types/node': ^26.6.6
-  eslint: ^10.15.0
-  prettier: ^3.10.1
+  '@types/node': ^26.6.11
+  eslint: ^10.16.0
+  prettier: ^3.10.2
   serve: ^14.2.8
   tailwindcss: ^4.3.5
   typescript: ~6.0.3
-  typescript-eslint: ^8.73.0
+  typescript-eslint: ^8.74.0
 # Build scripts are opt-in since pnpm 10; these are the trusted native
 # dependencies pulled in by the Angular build toolchain.
 allowBuilds:
