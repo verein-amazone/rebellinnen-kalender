@@ -62,6 +62,13 @@ DUPLICATE_BUILD_ERROR = /-19232|ENTITY_ERROR\.ATTRIBUTE\.INVALID\.DUPLICATE/
 UPLOAD_ATTEMPTS = 3
 UPLOAD_RETRY_SECONDS = 30
 
+# How App Store Connect turns down a beta review while it is still reviewing an earlier build of the
+# same version ("train") for external testing: "Another build is in review. - Another build in the
+# same train is already in beta review. Please submit it again once it gets completed." It comes
+# after the build has been uploaded and processed, from the beta review submission that pilot sends
+# before it adds the build to any group. Matched on both of Apple's phrasings, as there is no code.
+BETA_REVIEW_IN_PROGRESS_ERROR = /Another build is in review|already in beta review/
+
 # Handing a build to a group needs Apple to have finished processing it, which usually takes 5-20
 # minutes after the upload. Past this the lane gives up rather than holding the runner.
 PROCESSING_TIMEOUT_SECONDS = 45 * 60
@@ -139,6 +146,11 @@ end
 # which case whatever the upload action would have done after the transfer (waiting for processing,
 # handing the build to groups) has not happened, and the caller has to catch up on it.
 #
+# Returns `:review_in_progress` when the upload went through but the beta review submission after
+# it was refused because Apple is still reviewing an earlier build of the version. That is not an
+# upload failure, so it is not retried - a retry would only re-upload into the duplicate rejection
+# and then hit the same refusal again. The build has reached no group yet; the caller hands it on.
+#
 # Treating a duplicate as success does mean a build number that failed to move reads as success.
 # It cannot go unnoticed here - the number comes from the released version via
 # scripts/sync-native-version.mjs, and semantic-release moves the version on every release - so a
@@ -153,6 +165,11 @@ def upload_tolerating_a_delivered_build
   # Rescued this broadly on purpose: the class fastlane wraps an altool failure in has moved
   # between fastlane releases, and the block holds nothing but the upload action.
   rescue StandardError => e
+    if BETA_REVIEW_IN_PROGRESS_ERROR.match?(e.message.to_s)
+      UI.important('The build is uploaded; Apple is still reviewing an earlier build of this version.')
+      return :review_in_progress
+    end
+
     if DUPLICATE_BUILD_ERROR.match?(e.message.to_s)
       UI.important('App Store Connect already has this build - an earlier attempt delivered it.')
       UI.important('Nothing left to upload; treating the upload as done.')
@@ -202,6 +219,63 @@ def attach_build_to_app_store_version(app_version)
   UI.success("Attached build #{build_number} to App Store version #{app_version}.")
 end
 
+# Hands an uploaded build to the TestFlight groups, by the version and number in the .ipa this run
+# archived. Used when the upload itself did not get that far: an earlier attempt delivered the build,
+# or Apple refused the beta review.
+#
+# App Store Connect reviews one build per version for external testing at a time, and refuses the
+# next submission until that review is done (BETA_REVIEW_IN_PROGRESS_ERROR). With several merges a
+# day that is the normal case, not a fault: every rc after the first one in review hit it, and since
+# pilot submits for review *before* it adds groups, even the internal testers never got those builds
+# and the job went red. So on that refusal the internal groups still get the build, without a
+# review, and the external groups are left for the next build submitted once the review is done.
+# Their testers stay on the build in review meanwhile; the run says so as a warning, not a failure.
+def hand_build_to_testflight_groups(api_key, changelog, distribution, review_in_progress:)
+  ipa = lane_context[SharedValues::IPA_OUTPUT_PATH]
+  build = {
+    api_key: api_key,
+    distribute_only: true,
+    # Without an .ipa to read it from, pilot asks for the platform, and in CI there is no one to
+    # answer.
+    app_platform: 'ios',
+    app_version: FastlaneCore::IpaFileAnalyser.fetch_app_version(ipa),
+    build_number: FastlaneCore::IpaFileAnalyser.fetch_app_build(ipa),
+    changelog: changelog,
+    wait_processing_timeout_duration: PROCESSING_TIMEOUT_SECONDS
+  }
+
+  unless review_in_progress
+    begin
+      upload_to_testflight(
+        **build,
+        groups: distribution.groups,
+        distribute_external: distribution.external,
+        notify_external_testers: distribution.external
+      )
+      return
+    rescue StandardError => e
+      raise unless BETA_REVIEW_IN_PROGRESS_ERROR.match?(e.message.to_s)
+    end
+  end
+
+  external = distribution.groups - distribution.internal_groups
+  message = "Apple is still reviewing an earlier build of #{build[:app_version]} for external testing, " \
+            "so build #{build[:build_number]} was not submitted for beta review. " \
+            "#{external.join(', ')} get the next build submitted once that review is done."
+  UI.important(message)
+  puts("::warning title=TestFlight beta review::#{message}") if ENV['GITHUB_ACTIONS']
+  return if distribution.internal_groups.empty?
+
+  upload_to_testflight(
+    **build,
+    groups: distribution.internal_groups,
+    distribute_external: false,
+    notify_external_testers: false,
+    # pilot submits for beta review whenever groups are given, internal ones included.
+    submit_beta_review: false
+  )
+end
+
 # The TestFlight groups a `dev` build is handed to, from the TESTFLIGHT_GROUPS repository variable:
 # group names exactly as App Store Connect shows them, comma-separated. Empty or unset means upload
 # only, which is what a fork or a fresh setup without testers gets.
@@ -211,7 +285,7 @@ end
 
 # How a `dev` build is handed out: the groups that still need it attached, and whether any of them
 # is external.
-TestflightDistribution = Struct.new(:groups, :external) do
+TestflightDistribution = Struct.new(:groups, :external, :internal_groups) do
   def none?
     groups.empty?
   end
@@ -226,7 +300,7 @@ end
 # then submits the build to Apple's beta review, and its testers get it once Apple approves - for
 # later builds of an already reviewed version usually within minutes.
 def testflight_distribution(names)
-  return TestflightDistribution.new([], false) if names.empty?
+  return TestflightDistribution.new([], false, []) if names.empty?
 
   app = Spaceship::ConnectAPI::App.find(APP_IDENTIFIER)
   UI.user_error!("App Store Connect has no app #{APP_IDENTIFIER}.") if app.nil?
@@ -248,7 +322,11 @@ def testflight_distribution(names)
     true
   end
 
-  TestflightDistribution.new(needing.map(&:name), needing.any? { |group| !group.is_internal_group })
+  TestflightDistribution.new(
+    needing.map(&:name),
+    needing.any? { |group| !group.is_internal_group },
+    needing.select(&:is_internal_group).map(&:name)
+  )
 end
 
 # Uploads the release bundle to one Play track as a draft, and with `listing: true` the store
@@ -356,24 +434,14 @@ platform :ios do
     end
     next if delivery == :uploaded || distribution.none?
 
-    # The build was delivered by an earlier attempt whose follow-up failed - the App Store Connect
-    # hiccup `upload_tolerating_a_delivered_build` describes, or a processing wait that ran out. So
-    # it may never have reached the groups: hand it over now, by the version and number in the .ipa
-    # this run archived, which are the ones App Store Connect already has.
-    ipa = lane_context[SharedValues::IPA_OUTPUT_PATH]
-    upload_to_testflight(
-      api_key: api_key,
-      distribute_only: true,
-      # Without an .ipa to read it from, pilot asks for the platform, and in CI there is no one to
-      # answer.
-      app_platform: 'ios',
-      app_version: FastlaneCore::IpaFileAnalyser.fetch_app_version(ipa),
-      build_number: FastlaneCore::IpaFileAnalyser.fetch_app_build(ipa),
-      changelog: options[:changelog],
-      groups: distribution.groups,
-      distribute_external: distribution.external,
-      notify_external_testers: distribution.external,
-      wait_processing_timeout_duration: PROCESSING_TIMEOUT_SECONDS
+    # Either an earlier attempt delivered the build and its follow-up failed - the App Store Connect
+    # hiccup `upload_tolerating_a_delivered_build` describes, or a processing wait that ran out - or
+    # Apple refused the beta review. Either way the build has not reached the groups yet.
+    hand_build_to_testflight_groups(
+      api_key,
+      options[:changelog],
+      distribution,
+      review_in_progress: delivery == :review_in_progress
     )
   end
 
