@@ -1,3 +1,9 @@
+## [1.2.2-rc.5](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.4...v1.2.2-rc.5) (2026-12-04)
+
+### Bug Fixes
+
+* **release:** attach the build to the staged App Store version ([c370873](https://github.com/verein-amazone/rebellinnen-kalender/commit/c37087370237a986c0291034963a12730974abff))
+
 ## [1.2.2-rc.4](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.3...v1.2.2-rc.4) (2026-12-04)
 
 ### Bug Fixes
