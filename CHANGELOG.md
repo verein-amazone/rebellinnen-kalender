@@ -1,3 +1,9 @@
+## [1.2.2-rc.4](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.3...v1.2.2-rc.4) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update DOMPurify to 3.5.1 and handle input it cannot parse ([bb8aee1](https://github.com/verein-amazone/rebellinnen-kalender/commit/bb8aee1b4e3f25e623423831e7ef9fa7e68cb0c6))
+
 ## [1.2.2-rc.3](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.2...v1.2.2-rc.3) (2026-12-04)
 
 ### Bug Fixes
