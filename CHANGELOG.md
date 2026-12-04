@@ -1,3 +1,13 @@
+## [1.2.2-rc.2](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.1...v1.2.2-rc.2) (2026-12-04)
+
+### Build
+
+* run the tooling on Node.js 26 LTS with semantic-release 26 ([d9acbe8](https://github.com/verein-amazone/rebellinnen-kalender/commit/d9acbe83eb9db5f9c547d2a85a787b6e0d014867))
+
+### Delivery
+
+* **deps:** hold the Gradle wrapper on 8.x until the AGP upgrade ([cb3ec2f](https://github.com/verein-amazone/rebellinnen-kalender/commit/cb3ec2f3d7d80fe82bdeaa5c2c6978094ba9597c)), references [#252](https://github.com/verein-amazone/rebellinnen-kalender/issues/252)
+
 ## [1.2.2-rc.1](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.1...v1.2.2-rc.1) (2026-12-04)
 
 ### Delivery
