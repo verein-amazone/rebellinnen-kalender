@@ -1,3 +1,10 @@
+## [1.2.2-rc.1](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.1...v1.2.2-rc.1) (2026-12-04)
+
+### Delivery
+
+* **deps:** bump fastlane in /apps/app in the fastlane group ([18bc6d8](https://github.com/verein-amazone/rebellinnen-kalender/commit/18bc6d82f09d283d4f7617900800b0a8db6d8f7f))
+* **deps:** bump ruby/setup-ruby ([b965d05](https://github.com/verein-amazone/rebellinnen-kalender/commit/b965d05fbb52027e375c97025954fa37808a8ffe))
+
 ## [1.2.1](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.0...v1.2.1) (2026-11-23)
 
 ### Chores
