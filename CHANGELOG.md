@@ -1,3 +1,23 @@
+## [1.2.2-rc.3](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.2...v1.2.2-rc.3) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update cross-spawn to 7.1.2 ([59475e7](https://github.com/verein-amazone/rebellinnen-kalender/commit/59475e7c911f3fdd0e69b87e5a7b2123f6a23fb5)), references [#47](https://github.com/verein-amazone/rebellinnen-kalender/issues/47) [#59](https://github.com/verein-amazone/rebellinnen-kalender/issues/59)
+* **store:** answer Apple's new Shared Location and Dating questions ([f77b683](https://github.com/verein-amazone/rebellinnen-kalender/commit/f77b6834f42f13cbdb123ed2665cabe8d4d306d1))
+
+### Build
+
+* **android:** verify the Gradle distribution checksum ([5e52182](https://github.com/verein-amazone/rebellinnen-kalender/commit/5e52182594eee2989488da3159e535fca7e08cc3))
+
+### Chores
+
+* **deps:** bump dompurify from 3.4.18 to 3.5.0 ([2ec201d](https://github.com/verein-amazone/rebellinnen-kalender/commit/2ec201d783b0b9cf9511dd3701c0f9c30170cb43))
+* **deps:** bump gradle-wrapper ([e30f719](https://github.com/verein-amazone/rebellinnen-kalender/commit/e30f719d2b2bbdb3ff266fc07c2acc65b0a2f4ef))
+
+### Delivery
+
+* **deps:** bump ruby/setup-ruby ([b885620](https://github.com/verein-amazone/rebellinnen-kalender/commit/b885620e427e582c19db1ca3deee14f6a582a253))
+
 ## [1.2.2-rc.2](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.1...v1.2.2-rc.2) (2026-12-04)
 
 ### Build
