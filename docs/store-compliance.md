@@ -23,7 +23,7 @@ Evidence:
 
 - `apps/app/ios/App/App/PrivacyInfo.xcprivacy:5-10` - no tracking, no tracking domains, no collected data
   types.
-- `apps/app/src/app/view/pages/settings/about/about.page.html:8-19` - what the app tells its users.
+- `apps/app/src/app/view/pages/settings/about/about.page.html:12-23` - what the app tells its users.
 - The content catalog, the support-service list, the curated-calendar list, the images and the
   licence texts are bundled with the app and read from it (`assetUrl(…)` in
   `apps/app/src/app/data/content/content-catalog-sync.ts`,
@@ -128,18 +128,18 @@ Play asks for a justification only for permissions on its restricted list. Of th
 only the exact alarm is one (above). The rest are recorded here so the answer is ready if a
 reviewer asks:
 
-| Permission                                           | Declared in                                            | Why                                                                                                                                                                                               |
-| ---------------------------------------------------- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `INTERNET`                                           | `apps/app/android/app/src/main/AndroidManifest.xml:98` | Downloading subscribed and curated calendars.                                                                                                                                                     |
-| `READ_CALENDAR`, `WRITE_CALENDAR`                    | `AndroidManifest.xml:99-101`                           | Showing the phone's own calendars next to the app's, and saving an appointment into one of them when the user picks it. Requested only from the explicit „Verbinden“ action under Gerätekalender. |
-| `USE_EXACT_ALARM`, `SCHEDULE_EXACT_ALARM` (≤ API 32) | `AndroidManifest.xml:102-111`                          | Appointment reminders on time.                                                                                                                                                                    |
-| `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`       | `@capacitor/local-notifications`' own manifest         | Showing reminders, and re-scheduling them after a restart. Requested only from a tap on the reminders switch.                                                                                     |
-| `WAKE_LOCK`                                          | `@capacitor/local-notifications`' own manifest         | Delivering a reminder while the phone sleeps. Granted at install, never asked for.                                                                                                                |
-| `VIBRATE`                                            | `@capawesome/capacitor-haptics`' own manifest          | Haptic feedback on taps, which the user can switch off under Einstellungen → Vibration. Granted at install, never asked for.                                                                      |
+| Permission                                           | Declared in                                             | Why                                                                                                                                                                                               |
+| ---------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `INTERNET`                                           | `apps/app/android/app/src/main/AndroidManifest.xml:151` | Downloading subscribed and curated calendars.                                                                                                                                                     |
+| `READ_CALENDAR`, `WRITE_CALENDAR`                    | `AndroidManifest.xml:152-154`                           | Showing the phone's own calendars next to the app's, and saving an appointment into one of them when the user picks it. Requested only from the explicit „Verbinden“ action under Gerätekalender. |
+| `USE_EXACT_ALARM`, `SCHEDULE_EXACT_ALARM` (≤ API 32) | `AndroidManifest.xml:155-164`                           | Appointment reminders on time.                                                                                                                                                                    |
+| `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`       | `@capacitor/local-notifications`' own manifest          | Showing reminders, and re-scheduling them after a restart. Requested only from a tap on the reminders switch.                                                                                     |
+| `WAKE_LOCK`                                          | `@capacitor/local-notifications`' own manifest          | Delivering a reminder while the phone sleeps. Granted at install, never asked for.                                                                                                                |
+| `VIBRATE`                                            | `@capawesome/capacitor-haptics`' own manifest           | Haptic feedback on taps, which the user can switch off under Einstellungen → Vibration. Granted at install, never asked for.                                                                      |
 
 `USE_BIOMETRIC` and `USE_FINGERPRINT` would arrive through `@capacitor-community/sqlite`, which
 depends on `androidx.biometric` for an optional biometric database lock the app does not use.
-`AndroidManifest.xml:112-116` removes both from the merged manifest, so they are not on the Play
+`AndroidManifest.xml:165-169` removes both from the merged manifest, so they are not on the Play
 listing. Check the merged manifest
 (`apps/app/android/app/build/intermediates/merged_manifest/*/process*MainManifest/AndroidManifest.xml`) after a
 plugin update for permissions that arrive the same way.
@@ -187,6 +187,8 @@ repository says. Agreed with Verein Amazone for 1.0.0, revised on their request 
 | Unrestricted web access                                   | No     | External links open the system browser; the app has no browser of its own.                      |
 | User-generated content, messaging, social media           | No     | -                                                                                               |
 | Advertising, loot boxes, parental controls, age assurance | No     | -                                                                                               |
+| Shared location                                           | No     | The app has no location feature and asks for no location permission.                            |
+| Dating and relationships                                  | No     | No profiles, matching, introductions or companion: there is no contact between users at all.    |
 
 "Mature or suggestive themes" was "Infrequent/mild" up to 1.0.0, which gave 13+. The German App
 Store shows that answer as „Szenen mit erotischen Anspielungen“, and the app has no erotic content,
@@ -199,6 +201,13 @@ does not give - the menstruation entry explains the cycle and the helplines are 
 so it became None on 5 November 2026, keeping "Health or wellness topics: Yes" for the same
 entries. App Store Connect then calculates **9+** (Vietnam 12+, Korea „ALL“, Brazil its own
 class; 4+ on iOS versions before 26). It reaches the store page with 1.1.0.
+
+Apple added two questions on 16 November 2026, required with every update from then on and for
+every app by 12 January 2027: **Shared Location** ("sharing of real-world location with another
+person or group") and **Dating and Relationships** ("features that enable dating or relationship
+connections between real people and/or a virtual companion"). Both describe features, not content,
+and the app has neither, so both are No (`sharedLocation`, `datingAndRelationships` in the file).
+They leave the rating unchanged; first applied with 1.2.2.
 
 ### Google Play (IARC)
 
@@ -229,7 +238,7 @@ violence.
 - **iOS:** `ITSAppUsesNonExemptEncryption` is `false` (`apps/app/ios/App/App/Info.plist:39-45`), so App
   Store Connect does not ask on every upload. That is still correct for the shipped dependencies:
   `@capacitor-community/sqlite` links SQLCipher, but the database is opened with `'no-encryption'`
-  (`apps/app/src/app/data/gateways/sqlite.gateway.ts:155`), and the only encryption in use is the OS's
+  (`apps/app/src/app/data/gateways/sqlite.gateway.ts:119`), and the only encryption in use is the OS's
   HTTPS, which is exempt. **If the database is ever encrypted, this answer changes.**
 - **Google Play:** there is no equivalent questionnaire. Play leaves export compliance with the
   developer; the same reasoning applies.

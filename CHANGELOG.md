@@ -1,3 +1,58 @@
+## [1.2.2-rc.6](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.5...v1.2.2-rc.6) (2026-12-04)
+
+### Chores
+
+* **deps:** weekly app dependency update ([0f391d5](https://github.com/verein-amazone/rebellinnen-kalender/commit/0f391d59a0c880d3383e5f1241623fe7b93bb155))
+
+## [1.2.2-rc.5](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.4...v1.2.2-rc.5) (2026-12-04)
+
+### Bug Fixes
+
+* **release:** attach the build to the staged App Store version ([c370873](https://github.com/verein-amazone/rebellinnen-kalender/commit/c37087370237a986c0291034963a12730974abff))
+
+## [1.2.2-rc.4](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.3...v1.2.2-rc.4) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update DOMPurify to 3.5.1 and handle input it cannot parse ([bb8aee1](https://github.com/verein-amazone/rebellinnen-kalender/commit/bb8aee1b4e3f25e623423831e7ef9fa7e68cb0c6))
+
+## [1.2.2-rc.3](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.2...v1.2.2-rc.3) (2026-12-04)
+
+### Bug Fixes
+
+* **deps:** update cross-spawn to 7.1.2 ([59475e7](https://github.com/verein-amazone/rebellinnen-kalender/commit/59475e7c911f3fdd0e69b87e5a7b2123f6a23fb5)), references [#47](https://github.com/verein-amazone/rebellinnen-kalender/issues/47) [#59](https://github.com/verein-amazone/rebellinnen-kalender/issues/59)
+* **store:** answer Apple's new Shared Location and Dating questions ([f77b683](https://github.com/verein-amazone/rebellinnen-kalender/commit/f77b6834f42f13cbdb123ed2665cabe8d4d306d1))
+
+### Build
+
+* **android:** verify the Gradle distribution checksum ([5e52182](https://github.com/verein-amazone/rebellinnen-kalender/commit/5e52182594eee2989488da3159e535fca7e08cc3))
+
+### Chores
+
+* **deps:** bump dompurify from 3.4.18 to 3.5.0 ([2ec201d](https://github.com/verein-amazone/rebellinnen-kalender/commit/2ec201d783b0b9cf9511dd3701c0f9c30170cb43))
+* **deps:** bump gradle-wrapper ([e30f719](https://github.com/verein-amazone/rebellinnen-kalender/commit/e30f719d2b2bbdb3ff266fc07c2acc65b0a2f4ef))
+
+### Delivery
+
+* **deps:** bump ruby/setup-ruby ([b885620](https://github.com/verein-amazone/rebellinnen-kalender/commit/b885620e427e582c19db1ca3deee14f6a582a253))
+
+## [1.2.2-rc.2](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2-rc.1...v1.2.2-rc.2) (2026-12-04)
+
+### Build
+
+* run the tooling on Node.js 26 LTS with semantic-release 26 ([d9acbe8](https://github.com/verein-amazone/rebellinnen-kalender/commit/d9acbe83eb9db5f9c547d2a85a787b6e0d014867))
+
+### Delivery
+
+* **deps:** hold the Gradle wrapper on 8.x until the AGP upgrade ([cb3ec2f](https://github.com/verein-amazone/rebellinnen-kalender/commit/cb3ec2f3d7d80fe82bdeaa5c2c6978094ba9597c)), references [#252](https://github.com/verein-amazone/rebellinnen-kalender/issues/252)
+
+## [1.2.2-rc.1](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.1...v1.2.2-rc.1) (2026-12-04)
+
+### Delivery
+
+* **deps:** bump fastlane in /apps/app in the fastlane group ([18bc6d8](https://github.com/verein-amazone/rebellinnen-kalender/commit/18bc6d82f09d283d4f7617900800b0a8db6d8f7f))
+* **deps:** bump ruby/setup-ruby ([b965d05](https://github.com/verein-amazone/rebellinnen-kalender/commit/b965d05fbb52027e375c97025954fa37808a8ffe))
+
 ## [1.2.1](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.0...v1.2.1) (2026-11-23)
 
 ### Chores

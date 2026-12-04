@@ -168,6 +168,40 @@ def upload_tolerating_a_delivered_build
   end
 end
 
+# Attaches the build this run archived to the App Store version in "Prepare for Submission".
+#
+# deliver picks a build for the version only inside its submit-for-review step
+# (Deliver::SubmitForReview#select_build), and the release lane never submits. So up to 1.2.1 the
+# version was staged with an empty Build section, and somebody had to pick the `…999` build by hand -
+# from a list that also offered every rc build of the same version - before "Add for Review" would
+# even appear. This does the selection deliver would have done, by the exact version and build
+# number in the .ipa, once Apple has processed it (a build still processing cannot be attached).
+def attach_build_to_app_store_version(app_version)
+  ipa = lane_context[SharedValues::IPA_OUTPUT_PATH]
+  build_number = FastlaneCore::IpaFileAnalyser.fetch_app_build(ipa)
+
+  app = Spaceship::ConnectAPI::App.find(APP_IDENTIFIER)
+  UI.user_error!("App Store Connect has no app #{APP_IDENTIFIER}.") if app.nil?
+
+  build = FastlaneCore::BuildWatcher.wait_for_build_processing_to_be_complete(
+    app_id: app.id,
+    platform: Spaceship::ConnectAPI::Platform::IOS,
+    app_version: app_version,
+    build_version: build_number,
+    poll_interval: 30,
+    timeout_duration: PROCESSING_TIMEOUT_SECONDS,
+    return_spaceship_testflight_build: false
+  )
+
+  version = app.get_edit_app_store_version(platform: Spaceship::ConnectAPI::Platform::IOS)
+  if version.nil? || version.version_string != app_version
+    UI.user_error!("App Store Connect has no version #{app_version} in preparation to attach build #{build_number} to.")
+  end
+
+  version.select_build(build_id: build.id)
+  UI.success("Attached build #{build_number} to App Store version #{app_version}.")
+end
+
 # The TestFlight groups a `dev` build is handed to, from the TESTFLIGHT_GROUPS repository variable:
 # group names exactly as App Store Connect shows them, comma-separated. Empty or unset means upload
 # only, which is what a fork or a fresh setup without testers gets.
@@ -383,6 +417,9 @@ platform :ios do
       overwrite_screenshots: true,
       app_rating_config_path: APP_RATING_CONFIG_PATH
     )
+
+    # Last, so the binary and the listing are in place even if Apple's processing runs long.
+    attach_build_to_app_store_version(version)
   end
 
   desc 'Write the App Store listing to the version being prepared, without a build. Does not submit it for review.'

@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import DOMPurify from 'dompurify';
 import { MarkdownRenderer } from '@app/cross-cutting/markdown/markdown-renderer';
 
 describe('MarkdownRenderer', () => {
@@ -173,6 +174,15 @@ describe('MarkdownRenderer', () => {
 
     it('returns an empty string for empty input', () => {
       expect(renderer.toPlainText('')).toBe('');
+    });
+  });
+
+  describe('when DOMPurify cannot parse the input', () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    it('renders nothing rather than unsanitized HTML', () => {
+      vi.spyOn(DOMPurify, 'sanitize').mockReturnValue(null as never);
+      expect(renderer.render('**strong** <script>alert(1)</script>')).toBe('');
     });
   });
 });

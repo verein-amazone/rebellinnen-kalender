@@ -93,9 +93,10 @@ jobs:
     # deploy key are the same credentials whichever track the build is staged into, and a second
     # environment would only be a second copy of them to keep in sync.
     environment: testflight
-    # The archive dominates the run. A `dev` build handed to TestFlight groups then waits for Apple's
-    # processing to finish (the Fastfile caps that at 45 minutes); otherwise `pilot` waits only until
-    # the build appears in App Store Connect, long enough to attach the release notes.
+    # The archive dominates the run. A `dev` build handed to TestFlight groups, and every `main` build
+    # (attached to its App Store version), then waits for Apple's processing to finish - the Fastfile
+    # caps that at 45 minutes; otherwise `pilot` waits only until the build appears in App Store
+    # Connect, long enough to attach the release notes.
     timeout-minutes: 100
     # Shared with the App Store job in store-listing.yml. A release push to `main` that also changes
     # fastlane/metadata starts both workflows, and both write the same App Store version.
@@ -121,7 +122,7 @@ jobs:
           cache: pnpm
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           bundler-cache: true
           working-directory: apps/app
@@ -252,7 +253,7 @@ jobs:
           cache: pnpm
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           bundler-cache: true
           working-directory: apps/app
