@@ -45,14 +45,11 @@ overrides:
   # memory on a prematurely closed response (GHSA-vc2v-76pw-4v95). Drop the override once serve
   # ships with compression 1.8.2 or later.
   compression@<1.8.2: '>=1.8.2'
-  # @semantic-release/release-notes-generator resolves the `conventionalcommits` preset from its own
-  # directory first, which under pnpm lands on the hoisted copy that @commitlint/config-conventional
-  # brings in - not on the one this package.json declares. That copy must stay on a major the
-  # release-notes generator can render: preset 10 renders through @conventional-changelog/template and
-  # demands conventional-changelog-writer@9, while release-notes-generator 14.1.1 (latest) depends on
-  # writer 8, so preset 10 fails the release with `Missing helper`. Pin the whole tree to preset 9 and
-  # drop the override once release-notes-generator ships writer 9.
-  conventional-changelog-conventionalcommits: ^9.3.1
+  # node-tar 7 has advisories fixed only in 8.0.0 (GHSA PAX-header and symlink-containment issues).
+  # Its one consumer is @capacitor/cli (8 and 9 still declare tar ^7), which calls only
+  # `extract({ file, cwd })` on its own bundled templates - an API tar 8 kept. Drop this once
+  # @capacitor/cli depends on tar 8 itself.
+  tar@<8: ^8.0.0
 # @astrojs/astro2tsx (under `astro check`) depends on @emnapi/core 1.11.3 but leaves @emnapi/runtime to
 # the peer of @napi-rs/wasm-runtime. Since rolldown 1.3.0 (via astro) brings @emnapi/runtime
 # 2.0.0-beta.2 into the tree, pnpm satisfies that peer with the beta, the mismatched pair crashes
