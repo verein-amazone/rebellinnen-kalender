@@ -65,6 +65,14 @@ updates:
       time: '06:00'
       timezone: Etc/UTC
     open-pull-requests-limit: 5
+    # The Gradle wrapper moves with the Android Gradle Plugin, not on its own: AGP 8.13, which the
+    # Capacitor 8 template uses, fails to configure on Gradle 9.9 ("Could not create an instance of
+    # type AndroidProblemReporterProvider", #252). Take the next wrapper major together with the
+    # AGP and Capacitor upgrade that supports it.
+    ignore:
+      - dependency-name: gradle-wrapper
+        update-types:
+          - version-update:semver-major
     cooldown:
       default-days: 7
       semver-major-days: 14
