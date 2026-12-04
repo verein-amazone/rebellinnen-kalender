@@ -80,7 +80,8 @@ changes only through a pull request, so that commit goes through one too. See
 ### Package manager
 
 **pnpm only.** Do not use `npm` or `yarn`, and do not commit `package-lock.json` or `yarn.lock`.
-Enable [Corepack](https://nodejs.org/api/corepack.html) so the pinned pnpm version is used.
+Any pnpm 11 or later switches to the version pinned in `packageManager` by itself (Corepack is
+no longer part of Node.js 26).
 
 ### CLI-first generation
 

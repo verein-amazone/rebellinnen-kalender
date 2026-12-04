@@ -124,16 +124,20 @@ icon? See [docs/app-icon.md](./docs/app-icon.md).
 
 ### Prerequisites
 
-- **Node.js 24+** (pinned in `.nvmrc` / `.node-version` to 24.18.0)
+- **Node.js 26 LTS** (pinned in `.nvmrc` / `.node-version` to 26.14.0; semantic-release needs
+  26.13 or later)
 - **pnpm 11+** (exact version pinned via the `packageManager` field in `package.json`)
-- For native builds: **Xcode** (iOS) and **Android Studio / JDK** (Android)
+- For native builds: **Xcode 27** (iOS; the App Store needs the iOS 27 SDK from April 2027) and
+  **Android Studio with JDK 21** (Android)
+- For store uploads from a laptop: **Ruby 3.4** (pinned in `apps/app/.ruby-version`) and Bundler, for
+  fastlane
 
-pnpm is the only supported package manager. Enable [Corepack](https://nodejs.org/api/corepack.html)
-so the pinned pnpm version is used automatically:
+These are the tools needed to build the app. What the app needs on a phone - iOS 16.4, Android 8.0 -
+is the table above, and is unaffected by them.
 
-```bash
-corepack enable
-```
+pnpm is the only supported package manager. Install any pnpm 11 or later (standalone script, Homebrew
+or `npm install -g pnpm`); it switches to the exact version in `packageManager` by itself. Node.js 25
+and later no longer ship Corepack, so `corepack enable` is not the way to get it any more.
 
 ### Install
 
