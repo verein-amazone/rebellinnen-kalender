@@ -187,6 +187,8 @@ repository says. Agreed with Verein Amazone for 1.0.0, revised on their request 
 | Unrestricted web access                                   | No     | External links open the system browser; the app has no browser of its own.                      |
 | User-generated content, messaging, social media           | No     | -                                                                                               |
 | Advertising, loot boxes, parental controls, age assurance | No     | -                                                                                               |
+| Shared location                                           | No     | The app has no location feature and asks for no location permission.                            |
+| Dating and relationships                                  | No     | No profiles, matching, introductions or companion: there is no contact between users at all.    |
 
 "Mature or suggestive themes" was "Infrequent/mild" up to 1.0.0, which gave 13+. The German App
 Store shows that answer as „Szenen mit erotischen Anspielungen“, and the app has no erotic content,
@@ -199,6 +201,13 @@ does not give - the menstruation entry explains the cycle and the helplines are 
 so it became None on 5 November 2026, keeping "Health or wellness topics: Yes" for the same
 entries. App Store Connect then calculates **9+** (Vietnam 12+, Korea „ALL“, Brazil its own
 class; 4+ on iOS versions before 26). It reaches the store page with 1.1.0.
+
+Apple added two questions on 16 November 2026, required with every update from then on and for
+every app by 12 January 2027: **Shared Location** ("sharing of real-world location with another
+person or group") and **Dating and Relationships** ("features that enable dating or relationship
+connections between real people and/or a virtual companion"). Both describe features, not content,
+and the app has neither, so both are No (`sharedLocation`, `datingAndRelationships` in the file).
+They leave the rating unchanged; first applied with 1.2.2.
 
 ### Google Play (IARC)
 

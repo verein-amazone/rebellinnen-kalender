@@ -14,11 +14,13 @@
   "violenceRealisticProlongedGraphicOrSadistic": "NONE",
   "advertising": false,
   "ageAssurance": false,
+  "datingAndRelationships": false,
   "gambling": false,
   "healthOrWellnessTopics": true,
   "lootBox": false,
   "messagingAndChat": false,
   "parentalControls": false,
+  "sharedLocation": false,
   "unrestrictedWebAccess": false,
   "userGeneratedContent": false
 }
