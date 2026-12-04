@@ -1,0 +1,1 @@
+import{Wi as E}from"./main-HKP4QWLR.js";var e=class extends E{async startWatching(){throw this.unimplemented(`Not implemented on web.`)}async stopWatching(){throw this.unimplemented(`Not implemented on web.`)}};export{e as ShakeWeb};
