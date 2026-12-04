@@ -357,10 +357,14 @@ minutes longer than an upload alone.
 **Play internal testing** (`dev`). The bundle appears as a **draft** release on the internal track
 with the German changelog. Open it and roll it out.
 
-**App Store** (`main`). The version exists in App Store Connect with the build uploaded, its
+**App Store** (`main`). The version exists in App Store Connect with its `…999` build attached, its
 "What's New" text and the listing from the repository - description, keywords, screenshots,
-categories, age rating - filled in, sitting in "Prepare for Submission". Select the build, check the
-listing, check "Version Release", then "Add for Review" and submit. The pipeline never sets the
+categories, age rating - filled in, sitting in "Prepare for Submission". Check the build, the
+listing and "Version Release", then "Add for Review" and submit. The lane attaches the build itself
+once Apple has processed it (`attach_build_to_app_store_version` in the Fastfile): deliver only
+picks a build when it submits, so up to 1.2.1 the Build section stayed empty and the build had to be
+chosen by hand. If the job failed at that last step, add the `…999` build under Build by hand - the
+picker also lists the version's rc builds. The pipeline never sets the
 release type: App Store Connect refuses to change it on a pre-order, so it is chosen here, by the
 person who submits.
 
