@@ -349,6 +349,12 @@ gh variable set TESTFLIGHT_GROUPS --body 'Internal,Public'
   once Apple approves; for a later build of an already reviewed version that is usually minutes,
   and the beta review details (contact, notes) have to be filled in once in App Store Connect.
 
+  Apple reviews one build per version for external testing at a time. While one waits, the next
+  build of the same version is refused ("Another build in the same train is already in beta
+  review"). The lane then still hands that build to the internal groups, without a review, and
+  leaves the external groups for the next build submitted after the review is done; the run shows
+  a warning instead of failing. External testers stay on the build in review until then.
+
 The lane checks the names before it archives and fails within seconds on a group that does not
 exist. With the variable empty it only uploads, as before, and the build has to be added to a group
 by hand. Handing a build to a group waits for Apple's processing, so the TestFlight job runs 5-20
