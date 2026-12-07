@@ -23,7 +23,7 @@ let package = Package(
         .package(name: "CapawesomeCapacitorShake", path: "../../../../../node_modules/.pnpm/@capawesome+capacitor-shake@0.1.2_@capacitor+core@8.6.3/node_modules/@capawesome/capacitor-shake"),
         .package(name: "CapawesomeCapacitorYoutubePlayer", path: "../../../../../node_modules/.pnpm/@capawesome+capacitor-youtube-player@0.1.6_@capacitor+core@8.6.3/node_modules/@capawesome/capacitor-youtube-player"),
         .package(name: "EbarooniCapacitorCalendar", path: "../../../../../node_modules/.pnpm/@ebarooni+capacitor-calendar@8.12.1_@capacitor+core@8.6.3/node_modules/@ebarooni/capacitor-calendar"),
-        .package(name: "IndependoCapacitorEmojiPicker", path: "../../../../../node_modules/.pnpm/@independo+capacitor-emoji-picker@1.3.8_@capacitor+core@8.6.3/node_modules/@independo/capacitor-emoji-picker"),
+        .package(name: "IndependoCapacitorEmojiPicker", path: "../../../../../node_modules/.pnpm/@independo+capacitor-emoji-picker@1.3.9_@capacitor+core@8.6.3/node_modules/@independo/capacitor-emoji-picker"),
         .package(name: "CapacitorNativeSettings", path: "../../../../../node_modules/.pnpm/capacitor-native-settings@8.2.0_@capacitor+core@8.6.3/node_modules/capacitor-native-settings")
     ],
     targets: [
