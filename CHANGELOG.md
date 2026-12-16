@@ -1,3 +1,13 @@
+## [1.2.3-rc.2](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.3-rc.1...v1.2.3-rc.2) (2026-12-16)
+
+### Chores
+
+* **deps:** bump gradle-wrapper ([80489b3](https://github.com/verein-amazone/rebellinnen-kalender/commit/80489b35ae2eb4a6e8a9dbd123d73087c1fcd128))
+
+### Delivery
+
+* **deps:** bump the github-actions group with 2 updates ([7fe6215](https://github.com/verein-amazone/rebellinnen-kalender/commit/7fe62156e1e8bb1786dc57af6dcec30818a75381))
+
 ## [1.2.3-rc.1](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.2...v1.2.3-rc.1) (2026-12-04)
 
 ### Bug Fixes
