@@ -1,3 +1,9 @@
+## [1.2.3-rc.3](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.3-rc.2...v1.2.3-rc.3) (2026-12-16)
+
+### Chores
+
+* **deps:** weekly app dependency update ([8091570](https://github.com/verein-amazone/rebellinnen-kalender/commit/8091570230a60546831126aee77e4d3dd42efda5))
+
 ## [1.2.3-rc.2](https://github.com/verein-amazone/rebellinnen-kalender/compare/v1.2.3-rc.1...v1.2.3-rc.2) (2026-12-16)
 
 ### Chores
