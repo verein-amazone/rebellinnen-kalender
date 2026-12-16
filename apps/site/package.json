@@ -19,7 +19,7 @@
     "@amazone/design-system": "workspace:*",
     "@amazone/legal": "workspace:*",
     "@tailwindcss/vite": "catalog:",
-    "astro": "^7.4.14",
+    "astro": "^7.5.1",
     "tailwindcss": "catalog:"
   },
   "devDependencies": {
