@@ -124,49 +124,49 @@ importers:
         version: 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@capacitor-community/sqlite':
         specifier: ^8.1.1
-        version: 8.1.1(@capacitor/core@8.7.1)
+        version: 8.1.1(@capacitor/core@9.1.0)
       '@capacitor/android':
-        specifier: ^8.7.1
-        version: 8.7.1(@capacitor/core@8.7.1)
+        specifier: ^9.1.0
+        version: 9.1.0(@capacitor/core@9.1.0)
       '@capacitor/app':
-        specifier: ^8.1.2
-        version: 8.1.2(@capacitor/core@8.7.1)
+        specifier: ^9.0.2
+        version: 9.0.2(@capacitor/core@9.1.0)
       '@capacitor/core':
-        specifier: ^8.7.1
-        version: 8.7.1
+        specifier: ^9.1.0
+        version: 9.1.0
       '@capacitor/ios':
-        specifier: ^8.7.1
-        version: 8.7.1(@capacitor/core@8.7.1)
+        specifier: ^9.1.0
+        version: 9.1.0(@capacitor/core@9.1.0)
       '@capacitor/keyboard':
-        specifier: ^8.0.6
-        version: 8.0.6(@capacitor/core@8.7.1)
+        specifier: ^9.0.0
+        version: 9.0.0(@capacitor/core@9.1.0)
       '@capacitor/local-notifications':
-        specifier: ^8.3.1
-        version: 8.3.1(@capacitor/core@8.7.1)
+        specifier: ^9.0.0
+        version: 9.0.0(@capacitor/core@9.1.0)
       '@capacitor/text-zoom':
-        specifier: ^8.0.1
-        version: 8.0.1(@capacitor/core@8.7.1)
+        specifier: ^9.0.2
+        version: 9.0.2(@capacitor/core@9.1.0)
       '@capawesome/capacitor-accessibility-preferences':
         specifier: ^0.1.2
-        version: 0.1.2(@capacitor/core@8.7.1)
+        version: 0.1.2(@capacitor/core@9.1.0)
       '@capawesome/capacitor-app-icon':
         specifier: ^0.1.3
-        version: 0.1.3(@capacitor/core@8.7.1)
+        version: 0.1.3(@capacitor/core@9.1.0)
       '@capawesome/capacitor-haptics':
         specifier: ^0.2.0
-        version: 0.2.0(@capacitor/core@8.7.1)
+        version: 0.2.0(@capacitor/core@9.1.0)
       '@capawesome/capacitor-shake':
         specifier: ^0.1.2
-        version: 0.1.2(@capacitor/core@8.7.1)
+        version: 0.1.2(@capacitor/core@9.1.0)
       '@capawesome/capacitor-youtube-player':
         specifier: ^0.1.6
-        version: 0.1.6(@capacitor/core@8.7.1)
+        version: 0.1.6(@capacitor/core@9.1.0)
       '@ebarooni/capacitor-calendar':
         specifier: ^8.12.1
-        version: 8.12.1(@capacitor/core@8.7.1)
+        version: 8.12.1(@capacitor/core@9.1.0)
       '@independo/capacitor-emoji-picker':
         specifier: ^1.3.9
-        version: 1.3.9(@capacitor/core@8.7.1)
+        version: 1.3.9(@capacitor/core@9.1.0)
       '@lucide/angular':
         specifier: ^1.92.0
         version: 1.92.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))
@@ -175,7 +175,7 @@ importers:
         version: 3.54.1-build1
       capacitor-native-settings:
         specifier: ^8.2.0
-        version: 8.2.0(@capacitor/core@8.7.1)
+        version: 8.2.0(@capacitor/core@9.1.0)
       dompurify:
         specifier: ^3.5.1
         version: 3.5.1
@@ -217,8 +217,8 @@ importers:
         specifier: 'catalog:'
         version: 4.14.1(playwright-core@1.66.0)
       '@capacitor/cli':
-        specifier: ^8.7.1
-        version: 8.7.1(supports-color@8.1.1)
+        specifier: ^9.1.0
+        version: 9.1.0(supports-color@8.1.1)
       '@eslint/js':
         specifier: 'catalog:'
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))
@@ -895,43 +895,43 @@ packages:
     peerDependencies:
       '@capacitor/core': '>=8.0.0'
 
-  '@capacitor/android@8.7.1':
-    resolution: {integrity: sha512-SAEjhi2IbjTKpGKi/D2NPJViJnqtPsdo23kTotOHH4kLbxlrt5tyDyaItmsvodhLbbWScrx6dvIRHsIl7rpvwA==}
+  '@capacitor/android@9.1.0':
+    resolution: {integrity: sha512-aP5oOStCT8VkeZBvKRnQ9Ovv7hRX/1HhV1Any3B/0msJ2e2IEVP2O60wLy5jExCKKHIrovh3HnNhZpOgKFbNrQ==}
     peerDependencies:
-      '@capacitor/core': ^8.7.0
+      '@capacitor/core': ^9.1.0
 
-  '@capacitor/app@8.1.2':
-    resolution: {integrity: sha512-uKBlsrXH0IdvUn69e/KKYbZ32A06pcrUdG8LWuZ/6y33YMXZXLEEdNSwl+jKS/SrsTWqnePs8EqSWaiQM3mUGA==}
+  '@capacitor/app@9.0.2':
+    resolution: {integrity: sha512-uTlqFQC+bEBcTyH04CuxlObCEpM4vckKTsydJmt7jZViKv/+j1unhqIRI85EPB7DBnEDq+mfJBKksvdEEfJMqA==}
     peerDependencies:
-      '@capacitor/core': '>=8.0.0'
+      '@capacitor/core': '>=9.0.0'
 
-  '@capacitor/cli@8.7.1':
-    resolution: {integrity: sha512-IhwtNxlLSV4b0fvIxjyslDzTBVuhJ6ocZ65x1ROURNW7l7emQeZlEkcrr/6d+xG4iwej4ddget7m9PJOdFIISA==}
-    engines: {node: '>=22.0.0'}
+  '@capacitor/cli@9.1.0':
+    resolution: {integrity: sha512-LDF8k3b3TMteE8NWwZSk+smQhMOf/sVV3AprVMvZoWKyvB4251Ktv1XidkJZkG+WDq2X1QruaxFhOOHZPiHcBQ==}
+    engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@capacitor/core@8.7.1':
-    resolution: {integrity: sha512-ysrJo4CG4ympkKotvSWLR1y/mDdJArUcIApVQcULGHWAc06fWwXK66kSFght9q/6Nmcdfr8yTzVn/tu2U9iMZQ==}
+  '@capacitor/core@9.1.0':
+    resolution: {integrity: sha512-vX7+XBqmgvg3y2ouMonbKV22lix8+L0kVMKzKL/Hb/UZ+iM9Nsku3UuTc/acin2G2StFMD9Q38qWkFhCfn67cw==}
 
-  '@capacitor/ios@8.7.1':
-    resolution: {integrity: sha512-FQD0pshjQnU9KsysiGEdn9hkllna41SPTMCiX3Dj/9fN7mqOzPz+eJiQuukej/7mfJQAGVgMa9QDTfWlnhZ85w==}
+  '@capacitor/ios@9.1.0':
+    resolution: {integrity: sha512-FQOCG0GtZwruzYdzopJcuR9tGXsTArd9Iv6FT5gjt1HOPYLj1Xj2r9XpfWdmxL1uAefVBzADgx4UdEbqsERAZw==}
     peerDependencies:
-      '@capacitor/core': ^8.7.0
+      '@capacitor/core': ^9.1.0
 
-  '@capacitor/keyboard@8.0.6':
-    resolution: {integrity: sha512-Bbe+9V0qaT6dzEFJEK7BUWR01l2+vZE8FM5ITF/WgKtx+G6eGZ6d5+YiSMRJBAK0VGjdO59v8yiQ10Doa5KyvQ==}
+  '@capacitor/keyboard@9.0.0':
+    resolution: {integrity: sha512-A/JPuJgqAlBVvcN6e/xVcblVMmzq7GWyPE3/bd4SrnpOs9w+M22MHPV0qMuv61+xQRLcm17bQDWh0rXShvnpTw==}
     peerDependencies:
-      '@capacitor/core': '>=8.0.0'
+      '@capacitor/core': '>=9.0.0'
 
-  '@capacitor/local-notifications@8.3.1':
-    resolution: {integrity: sha512-F7zu/+p/mIR958YP4axOkeI5hBKRaXDyYjbNPrAil2wWfd7OxScPSTvP9t85NpQ0eULVRu0/sntoxOg6ck477A==}
+  '@capacitor/local-notifications@9.0.0':
+    resolution: {integrity: sha512-yWewzHPjC/RK6Uw/plFL94p5mUCS9is3SdEhBXnqBnq7VPyzzTq+IhUR28iFeEWNpQFMuvuN0rQF4WKBuMTeNw==}
     peerDependencies:
-      '@capacitor/core': '>=8.0.0'
+      '@capacitor/core': '>=9.0.0'
 
-  '@capacitor/text-zoom@8.0.1':
-    resolution: {integrity: sha512-hib9Srjme4DRmbzGYfwAWB5OIl0C3ihjXQNTpMMSVqBUxlHfm3O35H/In6FtNrbJ78ro13Zb0NDDK8o3kLPEnQ==}
+  '@capacitor/text-zoom@9.0.2':
+    resolution: {integrity: sha512-+dY0Brt9TNqk/mX4F+W+5mUU/NWvciuAogYjnjRFxkNu0ydr6FfZeK0o5RofgCdDOg/io2LvYz3ziQ0c0vtz5Q==}
     peerDependencies:
-      '@capacitor/core': '>=8.0.0'
+      '@capacitor/core': '>=9.0.0'
 
   '@capawesome/capacitor-accessibility-preferences@0.1.2':
     resolution: {integrity: sha512-c074kqV+Dc5EVsEieOuy4JXvSeXdJYp95mCaB52u//+mgR3o5BwDY/tjG8gTUeLd0hMUleyQGx8I33EAoyuaLw==}
@@ -3301,6 +3301,11 @@ packages:
   agent-base@9.0.0:
     resolution: {integrity: sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA==}
     engines: {node: '>= 20'}
+
+  agent-cli-detector@0.1.8:
+    resolution: {integrity: sha512-o9iM2eTePg7zrZQNoC80Dgljvz53u6MT0EPeBshRKipEl2K3825mthxQCGsYkHob7pFZ/VCwKXMJJ5qa8Z44EA==}
+    engines: {node: '>=18.18'}
+    hasBin: true
 
   aggregate-error@3.1.0:
     resolution: {integrity: sha512-4I7Td01quW/RpocfNayFdFVk1qSuoh0E7JrbRJ16nH01HhKFQ88INq9Sd+nd72zqRySlr9BmDA8xlEJ6vJMrYA==}
@@ -7328,24 +7333,25 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@capacitor-community/sqlite@8.1.1(@capacitor/core@8.7.1)':
+  '@capacitor-community/sqlite@8.1.1(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
       jeep-sqlite: 2.8.0
 
-  '@capacitor/android@8.7.1(@capacitor/core@8.7.1)':
+  '@capacitor/android@9.1.0(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
-  '@capacitor/app@8.1.2(@capacitor/core@8.7.1)':
+  '@capacitor/app@9.0.2(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
-  '@capacitor/cli@8.7.1(supports-color@8.1.1)':
+  '@capacitor/cli@9.1.0(supports-color@8.1.1)':
     dependencies:
       '@ionic/cli-framework-output': 2.2.8(supports-color@8.1.1)
       '@ionic/utils-subprocess': 3.0.1(supports-color@8.1.1)
       '@ionic/utils-terminal': 2.3.5(supports-color@8.1.1)
+      agent-cli-detector: 0.1.8
       commander: 12.1.0
       debug: 4.4.3(supports-color@8.1.1)
       env-paths: 2.2.1
@@ -7364,45 +7370,45 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@capacitor/core@8.7.1':
+  '@capacitor/core@9.1.0':
     dependencies:
       tslib: 2.9.1
 
-  '@capacitor/ios@8.7.1(@capacitor/core@8.7.1)':
+  '@capacitor/ios@9.1.0(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
-  '@capacitor/keyboard@8.0.6(@capacitor/core@8.7.1)':
+  '@capacitor/keyboard@9.0.0(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
-  '@capacitor/local-notifications@8.3.1(@capacitor/core@8.7.1)':
+  '@capacitor/local-notifications@9.0.0(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
-  '@capacitor/text-zoom@8.0.1(@capacitor/core@8.7.1)':
+  '@capacitor/text-zoom@9.0.2(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
-  '@capawesome/capacitor-accessibility-preferences@0.1.2(@capacitor/core@8.7.1)':
+  '@capawesome/capacitor-accessibility-preferences@0.1.2(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
-  '@capawesome/capacitor-app-icon@0.1.3(@capacitor/core@8.7.1)':
+  '@capawesome/capacitor-app-icon@0.1.3(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
-  '@capawesome/capacitor-haptics@0.2.0(@capacitor/core@8.7.1)':
+  '@capawesome/capacitor-haptics@0.2.0(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
-  '@capawesome/capacitor-shake@0.1.2(@capacitor/core@8.7.1)':
+  '@capawesome/capacitor-shake@0.1.2(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
-  '@capawesome/capacitor-youtube-player@0.1.6(@capacitor/core@8.7.1)':
+  '@capawesome/capacitor-youtube-player@0.1.6(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
   '@capsizecss/unpack@4.0.1':
     dependencies:
@@ -7544,9 +7550,9 @@ snapshots:
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
-  '@ebarooni/capacitor-calendar@8.12.1(@capacitor/core@8.7.1)':
+  '@ebarooni/capacitor-calendar@8.12.1(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
   '@emmetio/abbreviation@2.3.3':
     dependencies:
@@ -7877,9 +7883,9 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@independo/capacitor-emoji-picker@1.3.9(@capacitor/core@8.7.1)':
+  '@independo/capacitor-emoji-picker@1.3.9(@capacitor/core@9.1.0)':
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
       emoji-picker-element: 1.30.2
       emoji-picker-element-data: 1.9.0
 
@@ -9370,6 +9376,8 @@ snapshots:
 
   agent-base@9.0.0: {}
 
+  agent-cli-detector@0.1.8: {}
+
   aggregate-error@3.1.0:
     dependencies:
       clean-stack: 2.2.0
@@ -9704,9 +9712,9 @@ snapshots:
 
   caniuse-lite@1.0.30001833: {}
 
-  capacitor-native-settings@8.2.0(@capacitor/core@8.7.1):
+  capacitor-native-settings@8.2.0(@capacitor/core@9.1.0):
     dependencies:
-      '@capacitor/core': 8.7.1
+      '@capacitor/core': 9.1.0
 
   ccount@2.0.1: {}
 
