@@ -162,8 +162,8 @@ importers:
         specifier: ^0.1.6
         version: 0.1.6(@capacitor/core@8.7.1)
       '@ebarooni/capacitor-calendar':
-        specifier: ^8.12.1
-        version: 8.12.1(@capacitor/core@8.7.1)
+        specifier: ^9.0.0
+        version: 9.0.0(@capacitor/core@8.7.1)
       '@independo/capacitor-emoji-picker':
         specifier: ^1.3.9
         version: 1.3.9(@capacitor/core@8.7.1)
@@ -1062,10 +1062,10 @@ packages:
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
 
-  '@ebarooni/capacitor-calendar@8.12.1':
-    resolution: {integrity: sha512-uTRsA4vXiiK0/+4EK6FLx9AYIWHX7YFQjGdOUboQanGXlb4prtV9xlPs3RAq06fKUm74WtksK96iQajUFVENjQ==}
+  '@ebarooni/capacitor-calendar@9.0.0':
+    resolution: {integrity: sha512-QTtb4/TKq8UF4c8Gq2Ms4ClUCnza4wBI+dw2dgGslqTWcYlR2DcBxbtTpQGVnCH9CnmdMpctyl2NVGrcM5Qu9w==}
     peerDependencies:
-      '@capacitor/core': '>=8.0.0'
+      '@capacitor/core': '>=9.0.0'
 
   '@emmetio/abbreviation@2.3.3':
     resolution: {integrity: sha512-mgv58UrU3rh4YgbE/TzgLQwJ3pFsHHhCLqY20aJq+9comytTXUDNGG/SMtSeMJdkpxgXSXunBGLD8Boka3JyVA==}
@@ -7544,7 +7544,7 @@ snapshots:
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 
-  '@ebarooni/capacitor-calendar@8.12.1(@capacitor/core@8.7.1)':
+  '@ebarooni/capacitor-calendar@9.0.0(@capacitor/core@8.7.1)':
     dependencies:
       '@capacitor/core': 8.7.1
 
