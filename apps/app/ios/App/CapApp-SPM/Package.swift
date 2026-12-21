@@ -15,7 +15,7 @@ let package = Package(
         .package(name: "CapacitorCommunitySqlite", path: "../../../../../node_modules/.pnpm/@capacitor-community+sqlite@8.1.1_@capacitor+core@8.7.1/node_modules/@capacitor-community/sqlite"),
         .package(name: "CapacitorApp", path: "../../../../../node_modules/.pnpm/@capacitor+app@8.1.2_@capacitor+core@8.7.1/node_modules/@capacitor/app"),
         .package(name: "CapacitorKeyboard", path: "../../../../../node_modules/.pnpm/@capacitor+keyboard@8.0.6_@capacitor+core@8.7.1/node_modules/@capacitor/keyboard"),
-        .package(name: "CapacitorLocalNotifications", path: "../../../../../node_modules/.pnpm/@capacitor+local-notifications@8.3.1_@capacitor+core@8.7.1/node_modules/@capacitor/local-notifications"),
+        .package(name: "CapacitorLocalNotifications", path: "../../../../../node_modules/.pnpm/@capacitor+local-notifications@8.3.2_@capacitor+core@8.7.1/node_modules/@capacitor/local-notifications"),
         .package(name: "CapacitorTextZoom", path: "../../../../../node_modules/.pnpm/@capacitor+text-zoom@8.0.1_@capacitor+core@8.7.1/node_modules/@capacitor/text-zoom"),
         .package(name: "CapawesomeCapacitorAccessibilityPreferences", path: "../../../../../node_modules/.pnpm/@capawesome+capacitor-accessibility-preferences@0.1.2_@capacitor+core@8.7.1/node_modules/@capawesome/capacitor-accessibility-preferences"),
         .package(name: "CapawesomeCapacitorAppIcon", path: "../../../../../node_modules/.pnpm/@capawesome+capacitor-app-icon@0.1.3_@capacitor+core@8.7.1/node_modules/@capawesome/capacitor-app-icon"),

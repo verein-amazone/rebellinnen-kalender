@@ -12,7 +12,7 @@ include ':capacitor-keyboard'
 project(':capacitor-keyboard').projectDir = new File('../../../node_modules/.pnpm/@capacitor+keyboard@8.0.6_@capacitor+core@8.7.1/node_modules/@capacitor/keyboard/android')
 
 include ':capacitor-local-notifications'
-project(':capacitor-local-notifications').projectDir = new File('../../../node_modules/.pnpm/@capacitor+local-notifications@8.3.1_@capacitor+core@8.7.1/node_modules/@capacitor/local-notifications/android')
+project(':capacitor-local-notifications').projectDir = new File('../../../node_modules/.pnpm/@capacitor+local-notifications@8.3.2_@capacitor+core@8.7.1/node_modules/@capacitor/local-notifications/android')
 
 include ':capacitor-text-zoom'
 project(':capacitor-text-zoom').projectDir = new File('../../../node_modules/.pnpm/@capacitor+text-zoom@8.0.1_@capacitor+core@8.7.1/node_modules/@capacitor/text-zoom/android')
