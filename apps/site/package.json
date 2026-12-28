@@ -19,7 +19,7 @@
     "@amazone/design-system": "workspace:*",
     "@amazone/legal": "workspace:*",
     "@tailwindcss/vite": "catalog:",
-    "astro": "^7.5.1",
+    "astro": "^7.5.3",
     "tailwindcss": "catalog:"
   },
   "devDependencies": {
@@ -30,7 +30,7 @@
     "eslint": "catalog:",
     "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "serve": "catalog:",
     "typescript": "catalog:",
     "typescript-eslint": "catalog:"
