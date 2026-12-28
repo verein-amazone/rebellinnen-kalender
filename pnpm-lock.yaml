@@ -165,8 +165,8 @@ importers:
         specifier: ^8.12.1
         version: 8.12.1(@capacitor/core@8.7.1)
       '@independo/capacitor-emoji-picker':
-        specifier: ^1.3.9
-        version: 1.3.9(@capacitor/core@8.7.1)
+        specifier: ^9.0.0
+        version: 9.0.0(@capacitor/core@8.7.1)
       '@lucide/angular':
         specifier: ^1.92.0
         version: 1.92.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))
@@ -1516,10 +1516,10 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@independo/capacitor-emoji-picker@1.3.9':
-    resolution: {integrity: sha512-ElyfKURg+5c0+548NjsJat/4XlUZtO6B9eQFWuvzfFNjnxm6jIx6d3ro9A55dWWgqlcpHlBwqErSj+X4maDZ2w==}
+  '@independo/capacitor-emoji-picker@9.0.0':
+    resolution: {integrity: sha512-fhIZcc3Kqbyz+gMvZ8CcK+wTDtZNcdbFxViNqoauYYLR2HVu5ME2C5tKEVB3CviiMKP7hBLg8FmdwGaoQES4cw==}
     peerDependencies:
-      '@capacitor/core': '>=8.0.0'
+      '@capacitor/core': ^9.0.0
 
   '@inquirer/ansi@2.1.2':
     resolution: {integrity: sha512-gs91nc/KlpNAEWKdSrxZ+Sqwv/IxWMXvGkORdr0gmAz1eDre1o9Y7RCusRMS78TvUyNGiy+nPjQpIsMk2FDZfg==}
@@ -7877,7 +7877,7 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@independo/capacitor-emoji-picker@1.3.9(@capacitor/core@8.7.1)':
+  '@independo/capacitor-emoji-picker@9.0.0(@capacitor/core@8.7.1)':
     dependencies:
       '@capacitor/core': 8.7.1
       emoji-picker-element: 1.30.2
